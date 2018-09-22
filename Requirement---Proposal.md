@@ -1,10 +1,17 @@
+## Overview
 This project plans to provide native spring support for Aion blockchain api calls.
 
-The applications built using Spring framework can easily interact with smart contract deployed on Aion blockchain by just defining a simple interface and few annotations.
+To invoke a method of a smart contract deployed on Aion block chain, application developer only has to 
+ * define an interface with few annotations
+ * provide connection properties
 
+The applications built using Spring framework can take advantage of this library. This library will abstract all the complexity of creating connection and invoking aion java api / type conversion.
+
+This will help non-blockchain developers to easily integrate smart contract calls inside their applications. 
+ 
 The project will provide a jar library which can be included to any standard spring based java applications.
 
-How to use ? 
+## How to use this library ? 
 
 The goal is to provide a very simple integration point. All heavy lifting of acutal interaction with blockchain will be done in the library code.
 
@@ -15,6 +22,7 @@ The type of the method arguments and return types should be according to solidit
 
 3. Annotate the contract java interface with required annotations. It should also support more than return parameters.
 
+```
 @Contract(address="contract_address")
 public interface Address {
 
@@ -30,8 +38,9 @@ public interface Address {
      @ContractMethod
      public User getUser(Strig name); //For multiple return types
  }
-
-@ContractReturn
+```
+```
+@ContractMethodReturn
 class User {
    @Index(0)
    String name;
@@ -39,20 +48,24 @@ class User {
    @Index(1) 
    String address;
 }
+```
 
 3. Developer must be able to inject a contract interface in standard way to any other java class.
-
+```
 @Autowired
 Address  address;
+```
 
 To invoke contract method:
-
+```
 address.addAddress("xyz", "sample address")
+```
 
-4. For additional support (like contract deployment, setting nrgLimit, nrgPrice etc), the contract interface can extend a "BaseContract" interface which will be provided by the library.
+4. For additional supports (like contract deployment, setting nrgLimit, nrgPrice etc), the contract interface can  extend a "BaseContract" interface which will be provided by the library.
 
 So above contract interface can be written as
 
+```
 @Contract(address="contract_address")
 @ContractSource("classpath://Address.sol")  //Optional. Only required, if contract deployment is supported.
 @ContractSource("classpath://Address.abi")  //Optional. Only required, if contract has already been deployed.
@@ -65,8 +78,9 @@ public interface Address extends BaseContract {
      public List<String> names();
      ...
  }
-
+```
 The "BaseContract" method which will be provided by the library will have similar definition.
+```
 interface BaseContract {
 
    public DeployReponse deploy(...)
@@ -74,18 +88,21 @@ interface BaseContract {
    //Can be used by the application to directly access Aion apis. For advanced developers only.
    public IAionApi getConnection(...) 
 }
-
+```
 5. The aion blockchain connection specific properties will be provided in application.yml file or passed to the application in other supported ways.
 
 Example:
+```
 aion.rpc.endpoint = tcp://[host]:[port]
 max_pool_size=[number]
+```
 
 To deploy the contract in another java class, 
-
+```
 address.deploy();
+```
 
-Implementation
+# Implementation
 
 During application initialization, the library do the followings:  
 
