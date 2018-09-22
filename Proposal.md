@@ -20,7 +20,9 @@ The following steps will be done by the developer or library user >
 1. Create a java interface for the smart contract that you want to invoke. 
 
 2. All methods which need to be invoked from application has to be declared in this interface. The method signatures should be same as the actual solidity contract's method signatures. 
-The type of the method arguments and return types should be according to solidity->java type mapping (will be documented later).  
+The type of the method arguments and return types should be according to solidity->java type mapping (will be documented later). 
+
+3. To listen to contract events, user has to define a method with a per-defined signature.   
 
 3. Annotate the contract java interface with the required annotations. It should also support more than one return parameters.
 
@@ -40,6 +42,9 @@ public interface Address {
     
      @ContractMethod
      public User getUser(Strig name); //For multiple return parameters
+
+     @ContractEvent(names= ["eventName"], filter="{}")
+     public Publisher listenAddressUpdateEvent();
  }
 ```
 ```
