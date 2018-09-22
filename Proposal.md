@@ -1,7 +1,7 @@
 ## Overview
 This project plans to provide native spring framework support for smart contract calls on Aion blockchain.
 
-To invoke a method of a smart contract deployed on Aion block chain, application developer only has to 
+To invoke a method of a smart contract deployed on Aion block chain, application developer has to 
  * define an interface with few annotations
  * provide connection properties
 
