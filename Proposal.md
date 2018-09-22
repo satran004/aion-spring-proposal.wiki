@@ -106,7 +106,7 @@ To deploy the contract in another java class,
 address.deploy();
 ```
 
-# Implementation
+## Implementation
 
 During application initialization, the library must do the followings:  
 
