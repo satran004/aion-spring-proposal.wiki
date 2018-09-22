@@ -15,7 +15,7 @@ The project will provide a jar library which can be included to any standard spr
 
 The goal is to provide a very simple integration point. All heavy lifting of actual interaction with the blockchain will be done in the library code. This will leverage on Spring Framework's feature like DI, dynamic proxy generation.
 
-The following steps will be done by the developer >
+The following steps will be done by the developer or library user >
 
 1. Create a java interface for the smart contract that you want to invoke. 
 
