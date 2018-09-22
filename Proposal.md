@@ -39,7 +39,7 @@ public interface Address {
      public String getAddress(String name);
     
      @ContractMethod
-     public User getUser(Strig name); //For multiple return types
+     public User getUser(Strig name); //For multiple return parameters
  }
 ```
 ```
