@@ -1,19 +1,19 @@
 ## Overview
-This project plans to provide native spring support for Aion blockchain api calls.
+This project plans to provide native spring framework support for smart contract calls on Aion blockchain.
 
 To invoke a method of a smart contract deployed on Aion block chain, application developer only has to 
  * define an interface with few annotations
  * provide connection properties
 
-The applications built using Spring framework can take advantage of this library. This library will abstract all the complexity of creating connection and invoking aion java api / type conversion.
+The applications built using Spring framework can take advantage of this library. This library will abstract all the complexity of creating connection and invoking aion java api / type conversions.
 
-This will help non-blockchain developers to easily integrate smart contract calls inside their applications. 
+This will help non-blockchain developers to easily integrate smart contract calls inside their application. 
  
-The project will provide a jar library which can be included to any standard spring based java applications.
+The project will provide a jar library which can be included to any standard spring based java applications. (maven, gradle etc.)
 
 ## How to use this library ? 
 
-The goal is to provide a very simple integration point. All heavy lifting of acutal interaction with blockchain will be done in the library code.
+The goal is to provide a very simple integration point. All heavy lifting of actual interaction with the blockchain will be done in the library code. This will leverage on spring framework's feature like DI, dynamic proxy.
 
 1. Create a java interface for the smart contract that you want to invoke. 
 
