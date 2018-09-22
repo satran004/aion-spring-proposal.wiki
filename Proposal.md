@@ -24,7 +24,7 @@ The type of the method arguments and return types should be according to solidit
 
 3. To listen to contract events, user has to define a method with a per-defined signature.   
 
-3. Annotate the contract java interface with the required annotations. It should also support more than one return parameters.
+3. Annotate the contract java interface with the required annotations. Methods must also support more than one return parameters as required by the solidity contract.
 
 ```
 @Contract(address="contract_address")
