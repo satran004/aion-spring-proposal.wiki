@@ -1,5 +1,5 @@
-## Overview
-This project plans to provide native spring framework support for smart contract calls on Aion blockchain.
+## Goal
+This project plans to provide native spring framework support for smart contract calls on Aion blockchain. So the application can interact with solidity contracts through a standard POJO.
 
 To invoke a method of a smart contract deployed on Aion block chain, application developer has to 
  * define an interface with few annotations
@@ -15,7 +15,7 @@ The project will provide a jar library which can be included to any standard spr
 
 The goal is to provide a very simple integration point. All heavy lifting of actual interaction with the blockchain will be done in the library code. This will leverage on Spring Framework's feature like DI, dynamic proxy generation.
 
-The following steps will be done by the developer or library user >
+The following steps needs to be done by the developer or library user for integration >
 
 1. Create a java interface for the smart contract that you want to invoke. 
 
@@ -32,7 +32,7 @@ The type of the method arguments and return types should be according to solidit
 public interface Address {
 
      @ContractMethod
-     public String addAddress(String name, String address);
+     public Response addAddress(String name, String address);
 
      @ContractMethod(constant = true)  //Read method
      public List<String> names();
