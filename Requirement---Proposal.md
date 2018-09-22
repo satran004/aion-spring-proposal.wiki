@@ -112,6 +112,8 @@ During application initialization, the library do the followings:
 4. The library maintains a connection pool.
 5. A spring boot start will be provided for easier configuration.
 
+**Note:** Exact definition of annotations and configuration parameters may change during implementation.
+
 
 
  
