@@ -11,7 +11,7 @@ This will help non-blockchain developers to easily integrate smart contract call
  
 The project will provide a jar library which can be included to any standard spring based java applications. (maven, gradle etc.)
 
-## How to use this library ? 
+## How to use this library ?  - Usage Specification
 
 The goal is to provide a very simple integration point. All heavy lifting of actual interaction with the blockchain will be done in the library code. This will leverage on Spring Framework's feature like DI, dynamic proxy generation.
 
