@@ -3,11 +3,11 @@ This project plans to provide native spring framework support for smart contract
 
 The high level steps or tasks are :
  * Developer will copy Abi file to java project's main/resources/abi folder.  (Mutlitple abi files must be supported)
- * A Maven plugin will generate a Java interface from the abi definitions with all required annotations.
- * The maven code generation process will also generate equivalent junit test code.
+ * A Maven plugin will generate a Java interface from the abi definitions with all required annotations. 
+ * The maven code generation process will also generate equivalent junit test code (skeletons).
  * Optionally, developer can also manually create/edit an equivalent interface with required annotations. 
  * Developer will provide connection properties in the config file.
- * Explore the possibility of creating a Spring boot starter (Optional)
+ * Explore the possibility of creating a Spring boot starter (Optional).
 
 The applications built using Spring framework can take advantage of this library. This library will abstract all the complexities of creating connection and invoking aion java api / type conversions.
 
@@ -26,7 +26,7 @@ The following steps needs to be done by the developer or library user for integr
 2. Maven plugin will generate a Java interface with all the method definitions same as Smart contract.The method signatures must be same as the actual solidity contract's method signatures. 
 The type of the method arguments and return types will be according to solidity->java type mapping.
 
-3. To listen to contract events, user has to define a method with a per-defined signature.   
+3. To listen to contract events, user has to define a method with a pre-defined signature.   
 
 3. The code generation process will annotate the contract java interface with the required annotations. Methods must also support more than one return parameters as required by the solidity contract.
 
