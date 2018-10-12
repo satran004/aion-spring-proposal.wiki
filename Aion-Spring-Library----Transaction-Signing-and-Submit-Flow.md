@@ -6,8 +6,7 @@ The green color components in the below diagrams are supported by aion spring li
 # 1. User has control over the private key. (In Ledger / Key store file)
 
 Transaction signing is done in the browser through Javascript api. Need to explore the possibility of providing a javascript library which can sign the transaction using a local keystore or through ledger or chrome plugin.
-
-![](https://raw.githubusercontent.com/satran004/aion-spring-proposal/master/DAppSigningWithSigner.png)
+![](https://raw.githubusercontent.com/satran004/aion-spring-proposal/master/SigningInBrowser.png)
 
 # 2. DApp backend has user's private key. DApp provider is a trusted service provider.
 In this case, dApps backend uses aion spring library
