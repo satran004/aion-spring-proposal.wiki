@@ -1,6 +1,8 @@
 This page explains few transaction signing and submit flows. These flows are for reference only.
 FYI, for read only calls in contract, no signing is required.
 
+The green color components in the below diagrams are supported by aion spring library.
+
 # 1. User has control over the private key. (In Ledger / Key store file)
 
 Transaction signing is done in the browser through Javascript api. Need to explore the possibility of providing a javascript library which can sign the transaction using a local keystore or through ledger or chrome plugin.
